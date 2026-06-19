@@ -1,0 +1,26 @@
+<svg width="1100" height="360" viewBox="0 0 1100 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1100" height="360" rx="28" fill="#071014"/>
+  <g fill="#101E26" stroke="#24424B">
+    <rect x="54" y="120" width="180" height="94" rx="18"/>
+    <rect x="294" y="120" width="180" height="94" rx="18"/>
+    <rect x="534" y="120" width="180" height="94" rx="18"/>
+    <rect x="774" y="120" width="260" height="94" rx="18"/>
+  </g>
+  <g fill="#E8F4F8" font-family="Arial" font-size="20" font-weight="800">
+    <text x="97" y="173">Inventory</text>
+    <text x="350" y="173">Parser</text>
+    <text x="585" y="173">Rules</text>
+    <text x="842" y="173">Findings API</text>
+  </g>
+  <g stroke="#74F2CE" stroke-width="4" stroke-linecap="round">
+    <path d="M245 167H282"/>
+    <path d="M485 167H522"/>
+    <path d="M725 167H762"/>
+  </g>
+  <g fill="#8BA7B3" font-family="Arial" font-size="14">
+    <text x="82" y="196">AWS / Azure / GCP</text>
+    <text x="324" y="196">Normalize resources</text>
+    <text x="568" y="196">Score posture risk</text>
+    <text x="822" y="196">JSON result for OpsDeck</text>
+  </g>
+</svg>
