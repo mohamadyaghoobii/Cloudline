@@ -1,26 +1,46 @@
-<svg width="1100" height="360" viewBox="0 0 1100 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1100" height="360" rx="28" fill="#071014"/>
-  <g fill="#101E26" stroke="#24424B">
-    <rect x="54" y="120" width="180" height="94" rx="18"/>
-    <rect x="294" y="120" width="180" height="94" rx="18"/>
-    <rect x="534" y="120" width="180" height="94" rx="18"/>
-    <rect x="774" y="120" width="260" height="94" rx="18"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 200" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a111c"/>
+      <stop offset="1" stop-color="#070b12"/>
+    </linearGradient>
+    <marker id="farrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L7 3 L0 6 Z" fill="#7aa2ff"/>
+    </marker>
+  </defs>
+  <rect width="960" height="200" rx="16" fill="url(#fbg)"/>
+  <text x="36" y="44" fill="#e9f1f7" font-size="18" font-weight="800">Analysis workflow</text>
+  <g font-size="13" font-weight="700">
+    <g>
+      <rect x="36" y="78" width="150" height="64" rx="12" fill="#0e1722" stroke="#1f2c3a"/>
+      <text x="111" y="106" fill="#e9f1f7" text-anchor="middle">Paste / drop</text>
+      <text x="111" y="124" fill="#8499ab" text-anchor="middle" font-weight="400" font-size="11">JSON or YAML</text>
+    </g>
+    <g>
+      <rect x="232" y="78" width="150" height="64" rx="12" fill="#0e1722" stroke="#1f2c3a"/>
+      <text x="307" y="106" fill="#e9f1f7" text-anchor="middle">Parse + detect</text>
+      <text x="307" y="124" fill="#8499ab" text-anchor="middle" font-weight="400" font-size="11">provider &amp; resources</text>
+    </g>
+    <g>
+      <rect x="428" y="78" width="150" height="64" rx="12" fill="#0e1722" stroke="#1f2c3a"/>
+      <text x="503" y="106" fill="#e9f1f7" text-anchor="middle">Run rules</text>
+      <text x="503" y="124" fill="#8499ab" text-anchor="middle" font-weight="400" font-size="11">40+ posture checks</text>
+    </g>
+    <g>
+      <rect x="624" y="78" width="150" height="64" rx="12" fill="#0e1722" stroke="#1f2c3a"/>
+      <text x="699" y="106" fill="#e9f1f7" text-anchor="middle">Score</text>
+      <text x="699" y="124" fill="#8499ab" text-anchor="middle" font-weight="400" font-size="11">grade + explain</text>
+    </g>
+    <g>
+      <rect x="820" y="78" width="104" height="64" rx="12" fill="#102a23" stroke="#2c5e51"/>
+      <text x="872" y="106" fill="#58d6bd" text-anchor="middle">Findings</text>
+      <text x="872" y="124" fill="#8499ab" text-anchor="middle" font-weight="400" font-size="11">+ remediation</text>
+    </g>
   </g>
-  <g fill="#E8F4F8" font-family="Arial" font-size="20" font-weight="800">
-    <text x="97" y="173">Inventory</text>
-    <text x="350" y="173">Parser</text>
-    <text x="585" y="173">Rules</text>
-    <text x="842" y="173">Findings API</text>
-  </g>
-  <g stroke="#74F2CE" stroke-width="4" stroke-linecap="round">
-    <path d="M245 167H282"/>
-    <path d="M485 167H522"/>
-    <path d="M725 167H762"/>
-  </g>
-  <g fill="#8BA7B3" font-family="Arial" font-size="14">
-    <text x="82" y="196">AWS / Azure / GCP</text>
-    <text x="324" y="196">Normalize resources</text>
-    <text x="568" y="196">Score posture risk</text>
-    <text x="822" y="196">JSON result for OpsDeck</text>
+  <g stroke="#7aa2ff" stroke-width="2" fill="none" marker-end="url(#farrow)">
+    <path d="M188 110 H230"/>
+    <path d="M384 110 H426"/>
+    <path d="M580 110 H622"/>
+    <path d="M776 110 H818"/>
   </g>
 </svg>

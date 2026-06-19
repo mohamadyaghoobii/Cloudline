@@ -1,0 +1,63 @@
+{
+  "provider": "aws",
+  "account": "111122223333",
+  "environment": "prod",
+  "resources": [
+    {
+      "type": "aws_security_group_rule",
+      "name": "ssh-from-anywhere",
+      "region": "us-east-1",
+      "direction": "ingress",
+      "from_port": 22,
+      "to_port": 22,
+      "protocol": "tcp",
+      "cidr_blocks": ["0.0.0.0/0"],
+      "tags": {}
+    },
+    {
+      "type": "aws_s3_bucket",
+      "name": "public-artifacts-demo",
+      "region": "us-east-1",
+      "public_access": true,
+      "block_public_access": false,
+      "encrypted": false,
+      "versioning_enabled": false,
+      "logging_enabled": false,
+      "tags": {"environment": "prod"}
+    },
+    {
+      "type": "aws_db_instance",
+      "name": "customer-db",
+      "region": "us-east-1",
+      "engine": "postgres",
+      "publicly_accessible": true,
+      "storage_encrypted": false,
+      "backup_retention_period": 0,
+      "deletion_protection": false,
+      "logging_enabled": false,
+      "tags": {}
+    },
+    {
+      "type": "aws_iam_policy",
+      "name": "developer-admin-demo",
+      "policy": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": "*", "Resource": "*"}]},
+      "tags": {"owner": "platform"}
+    },
+    {
+      "type": "aws_instance",
+      "name": "bastion-legacy",
+      "region": "us-east-1",
+      "associate_public_ip_address": true,
+      "http_tokens": "optional",
+      "tags": {"owner": "platform", "environment": "prod"}
+    },
+    {
+      "type": "aws_cloudtrail",
+      "name": "org-trail",
+      "region": "us-east-1",
+      "enabled": false,
+      "is_multi_region_trail": false,
+      "tags": {"owner": "security"}
+    }
+  ]
+}

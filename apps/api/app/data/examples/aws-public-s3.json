@@ -1,0 +1,18 @@
+{
+  "provider": "aws",
+  "account": "111122223333",
+  "resources": [
+    {
+      "type": "aws_s3_bucket",
+      "name": "marketing-public-assets",
+      "region": "us-east-1",
+      "public_access": true,
+      "block_public_access": false,
+      "acl": "public-read",
+      "encrypted": false,
+      "versioning_enabled": false,
+      "logging_enabled": false,
+      "tags": {"owner": "marketing"}
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+provider: generic
+account: demo-account
+environment: prod
+resources:
+  - type: object_storage
+    name: shared-backups
+    region: eu-1
+    public_access: true
+    encrypted: false
+    logging_enabled: false
+    tags: {}
+  - type: database
+    name: events-db
+    region: eu-1
+    public: true
+    encrypted: false
+    backups_enabled: false
+    tags:
+      owner: data
+  - type: firewall_rule
+    name: open-postgres
+    port: 5432
+    cidr: 0.0.0.0/0
+    tags:
+      owner: platform
+  - type: iam_policy
+    name: ci-deployer
+    actions:
+      - "*"
+    resources:
+      - "*"
+    tags:
+      owner: platform
+  - type: compute_instance
+    name: legacy-vm
+    public: true
+    user_data: "DB_PASSWORD=Sup3rSecretValue123"
+    tags:
+      owner: platform
+      environment: prod

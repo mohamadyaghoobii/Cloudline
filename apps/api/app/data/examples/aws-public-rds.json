@@ -1,0 +1,19 @@
+{
+  "provider": "aws",
+  "account": "111122223333",
+  "resources": [
+    {
+      "type": "aws_db_instance",
+      "name": "analytics-db",
+      "region": "eu-west-1",
+      "engine": "mysql",
+      "publicly_accessible": true,
+      "storage_encrypted": false,
+      "backup_retention_period": 0,
+      "deletion_protection": false,
+      "multi_az": false,
+      "logging_enabled": false,
+      "tags": {"owner": "data", "environment": "prod"}
+    }
+  ]
+}

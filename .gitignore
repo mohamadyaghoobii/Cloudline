@@ -1,9 +1,13 @@
 .venv/
 __pycache__/
 .pytest_cache/
+*.pyc
 node_modules/
 .next/
 out/
+*.tsbuildinfo
+playwright-report/
+test-results/
 .env
 .env.local
 .DS_Store
@@ -12,3 +16,4 @@ out/
 coverage/
 dist/
 build/
+.claude/

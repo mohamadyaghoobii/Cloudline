@@ -1,0 +1,49 @@
+{
+  "provider": "aws",
+  "account": "111122223333",
+  "environment": "prod",
+  "resources": [
+    {
+      "type": "aws_security_group_rule",
+      "name": "ssh-from-bastion",
+      "region": "us-east-1",
+      "direction": "ingress",
+      "from_port": 22,
+      "to_port": 22,
+      "protocol": "tcp",
+      "cidr_blocks": ["10.20.0.0/16"],
+      "tags": {"owner": "platform", "environment": "prod"}
+    },
+    {
+      "type": "aws_s3_bucket",
+      "name": "private-artifacts-demo",
+      "region": "us-east-1",
+      "public_access": false,
+      "block_public_access": true,
+      "encrypted": true,
+      "versioning_enabled": true,
+      "logging_enabled": true,
+      "tags": {"owner": "platform", "environment": "prod"}
+    },
+    {
+      "type": "aws_db_instance",
+      "name": "customer-db",
+      "region": "us-east-1",
+      "engine": "postgres",
+      "publicly_accessible": false,
+      "storage_encrypted": true,
+      "backup_retention_period": 14,
+      "deletion_protection": true,
+      "logging_enabled": true,
+      "tags": {"owner": "data", "environment": "prod"}
+    },
+    {
+      "type": "aws_instance",
+      "name": "app-node",
+      "region": "us-east-1",
+      "associate_public_ip_address": false,
+      "http_tokens": "required",
+      "tags": {"owner": "platform", "environment": "prod"}
+    }
+  ]
+}

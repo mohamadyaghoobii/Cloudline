@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { Shell } from "../components/Shell";
-import { FindingCard, MetricCard } from "../components/Cards";
-import { analyzeCloudInventory, getExamples, type AnalysisResult, type ExampleFile } from "../lib/api";
+import { useEffect, useRef, useState } from "react";
+import { Sidebar } from "../components/Sidebar";
+import { AnalysisView } from "../components/AnalysisView";
+import { analyzeInventory, getExamples, type AnalysisResult, type ExampleFile } from "../lib/api";
 
-const fallback = `{
+const STARTER = `{
   "provider": "aws",
   "resources": [
     {
@@ -15,46 +15,35 @@ const fallback = `{
       "to_port": 22,
       "cidr_blocks": ["0.0.0.0/0"],
       "tags": {}
-    },
-    {
-      "type": "aws_s3_bucket",
-      "name": "public-artifacts-demo",
-      "public_access": true,
-      "encrypted": false,
-      "tags": {}
     }
   ]
 }`;
 
 export default function Home() {
   const [examples, setExamples] = useState<ExampleFile[]>([]);
-  const [content, setContent] = useState(fallback);
+  const [content, setContent] = useState(STARTER);
   const [inputType, setInputType] = useState("auto");
+  const [provider, setProvider] = useState("auto");
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const dropRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    getExamples().then((items) => {
-      setExamples(items);
-      if (items[0]) {
-        setContent(items[0].content);
-        setInputType(items[0].input_type);
-      }
-    }).catch((err) => setError(err.message));
+    getExamples()
+      .then(setExamples)
+      .catch((err) => setError(err.message));
   }, []);
 
-  const topCategories = useMemo(() => {
-    if (!result) return [];
-    return Object.entries(result.category_counts).sort((a, b) => b[1] - a[1]).slice(0, 5);
-  }, [result]);
-
-  async function runAnalysis() {
+  async function run() {
     setLoading(true);
     setError(null);
     try {
-      setResult(await analyzeCloudInventory(content, inputType));
+      setResult(await analyzeInventory({ content, input_type: inputType, provider }));
+      document.getElementById("posture")?.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (err) {
+      setResult(null);
       setError(err instanceof Error ? err.message : "Analysis failed");
     } finally {
       setLoading(false);
@@ -64,92 +53,143 @@ export default function Home() {
   function loadExample(example: ExampleFile) {
     setContent(example.content);
     setInputType(example.input_type);
+    setProvider("auto");
     setResult(null);
     setError(null);
   }
 
+  async function onDrop(event: React.DragEvent) {
+    event.preventDefault();
+    setDragging(false);
+    const file = event.dataTransfer.files[0];
+    if (file) {
+      setContent(await file.text());
+      setInputType(file.name.endsWith(".yaml") || file.name.endsWith(".yml") ? "yaml" : "auto");
+      setResult(null);
+    }
+  }
+
   return (
-    <Shell>
-      <header className="hero">
-        <div>
-          <span className="eyebrow">Cloud posture module</span>
-          <h1>Review cloud exposure before it becomes production drift.</h1>
-          <p>Paste an exported AWS, Azure, or GCP inventory snapshot. Cloudline highlights public exposure, broad IAM, missing encryption, weak logging, and hygiene gaps.</p>
-        </div>
-        <button onClick={runAnalysis} disabled={loading}>{loading ? "Reviewing..." : "Run review"}</button>
-      </header>
+    <div className="shell">
+      <Sidebar active="analyze" />
+      <main className="content">
+        <header className="topbar">
+          <div>
+            <span className="eyebrow">Cloud posture module</span>
+            <h1>Review cloud exposure before it becomes an incident.</h1>
+            <p className="lede">
+              Paste an exported AWS, Azure, or GCP inventory snapshot. Cloudline flags public exposure,
+              risky IAM, public storage and databases, weak encryption, and missing operational guardrails —
+              with severity, remediation, and a transparent score.
+            </p>
+          </div>
+        </header>
 
-      <section className="grid two">
-        <div className="panel editorPanel">
-          <div className="panelHeader">
-            <div>
-              <span className="eyebrow">Inventory input</span>
-              <h2>Cloud inventory</h2>
+        <section id="analyze" className="grid">
+          <div className="panel editor-panel">
+            <div className="panel-head">
+              <div>
+                <span className="eyebrow">Inventory input</span>
+                <h2>Cloud inventory snapshot</h2>
+              </div>
+              <div className="selectors">
+                <label>
+                  Provider
+                  <select value={provider} onChange={(e) => setProvider(e.target.value)}>
+                    <option value="auto">Auto detect</option>
+                    <option value="aws">AWS</option>
+                    <option value="azure">Azure</option>
+                    <option value="gcp">GCP</option>
+                    <option value="generic">Generic</option>
+                  </select>
+                </label>
+                <label>
+                  Format
+                  <select value={inputType} onChange={(e) => setInputType(e.target.value)}>
+                    <option value="auto">Auto</option>
+                    <option value="json">JSON</option>
+                    <option value="yaml">YAML</option>
+                  </select>
+                </label>
+              </div>
             </div>
-            <select value={inputType} onChange={(event) => setInputType(event.target.value)}>
-              <option value="auto">Auto detect</option>
-              <option value="aws_inventory">AWS</option>
-              <option value="azure_inventory">Azure</option>
-              <option value="gcp_inventory">GCP</option>
-              <option value="generic_json_yaml">Generic JSON/YAML</option>
-            </select>
-          </div>
-          <textarea value={content} onChange={(event) => setContent(event.target.value)} spellCheck={false} />
-          <div className="examples">
-            {examples.map((example) => <button key={example.id} onClick={() => loadExample(example)}>{example.name}</button>)}
-          </div>
-          {error && <p className="error">{error}</p>}
-        </div>
 
-        <div className="panel">
-          <span className="eyebrow">Posture summary</span>
-          {result ? (
-            <>
-              <div className="scoreRow">
-                <div className="score">{result.score}</div>
+            <div
+              ref={dropRef}
+              className={`drop ${dragging ? "active" : ""}`}
+              onDragOver={(e) => {
+                e.preventDefault();
+                setDragging(true);
+              }}
+              onDragLeave={() => setDragging(false)}
+              onDrop={onDrop}
+            >
+              <textarea
+                value={content}
+                onChange={(e) => setContent(e.target.value)}
+                spellCheck={false}
+                aria-label="Cloud inventory snapshot"
+              />
+              <span className="drop-hint">Drop a .json or .yaml file, or paste above</span>
+            </div>
+
+            <div className="actions">
+              <button onClick={run} disabled={loading || !content.trim()}>
+                {loading ? "Reviewing…" : "Run review"}
+              </button>
+              <button className="ghost" onClick={() => { setContent(""); setResult(null); setError(null); }}>
+                Clear
+              </button>
+            </div>
+
+            <div className="examples">
+              <span className="examples-label">Sample inventories</span>
+              <div className="example-chips">
+                {examples.map((example) => (
+                  <button key={example.id} className="chip" onClick={() => loadExample(example)} title={example.description}>
+                    <span className={`provider provider-${example.provider}`}>{example.provider}</span>
+                    {example.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {error && <p className="error" role="alert">{error}</p>}
+          </div>
+
+          <div className="panel side-panel">
+            <span className="eyebrow">Status</span>
+            {loading ? (
+              <div className="loading">
+                <div className="spinner" aria-hidden />
+                <strong>Reviewing inventory…</strong>
+                <p className="muted">Parsing resources and running posture checks.</p>
+              </div>
+            ) : result ? (
+              <div className="quick">
+                <div className={`quick-score grade-${result.grade.toLowerCase()}`}>{result.score}</div>
                 <div>
                   <strong>Grade {result.grade}</strong>
-                  <p>{result.summary}</p>
+                  <p className="muted small">{result.summary}</p>
                 </div>
+                <a className="jump" href="#findings">View {result.findings.length} findings →</a>
               </div>
-              <div className="miniGrid">
-                <MetricCard label="Provider" value={result.provider_detected.toUpperCase()} detail="Detected from inventory" />
-                <MetricCard label="Resources" value={result.resources.length} detail="Normalized assets" />
-                <MetricCard label="Findings" value={result.findings.length} detail="Posture issues" />
+            ) : (
+              <div className="empty">
+                <strong>No analysis yet</strong>
+                <p>Load a sample or paste your own inventory, then run the review to see the score, exposure map, and findings.</p>
               </div>
-              <div className="breakdown">
-                {Object.entries(result.severity_counts).map(([key, value]) => <span key={key}>{key}: {value}</span>)}
-              </div>
-              <h3>Next steps</h3>
-              <ul>{result.recommended_next_steps.map((step) => <li key={step}>{step}</li>)}</ul>
-            </>
-          ) : (
-            <div className="emptyState">
-              <strong>No analysis yet</strong>
-              <p>Load a sample or paste your own cloud inventory, then run the review.</p>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {result && (
-        <section className="grid two lower">
-          <div className="panel">
-            <span className="eyebrow">Findings</span>
-            <h2>Risk review</h2>
-            <div className="findings">{result.findings.map((finding, index) => <FindingCard key={`${finding.id}-${index}`} finding={finding} />)}</div>
-          </div>
-          <div className="panel">
-            <span className="eyebrow">Categories</span>
-            <h2>Where risk clusters</h2>
-            <div className="categoryList">
-              {topCategories.map(([category, count]) => <div key={category}><span>{category}</span><strong>{count}</strong></div>)}
-            </div>
-            <h3>Score explanation</h3>
-            <ul>{result.score_explanation.map((line) => <li key={line}>{line}</li>)}</ul>
+            )}
           </div>
         </section>
-      )}
-    </Shell>
+
+        {result && <AnalysisView result={result} />}
+
+        <footer className="footer">
+          <span>Cloudline · lightweight cloud posture review</span>
+          <span className="muted">Analyzes snapshots only — no cloud credentials required.</span>
+        </footer>
+      </main>
+    </div>
   );
 }

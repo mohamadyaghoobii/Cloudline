@@ -1,0 +1,36 @@
+{
+  "provider": "gcp",
+  "project": "demo-project-prod",
+  "environment": "prod",
+  "resources": [
+    {
+      "type": "compute.firewalls",
+      "name": "allow-ssh-internal",
+      "region": "global",
+      "direction": "INGRESS",
+      "ports": [22],
+      "sourceRanges": ["10.0.0.0/8"],
+      "network": "projects/demo-project-prod/global/networks/prod-private",
+      "labels": {"owner": "platform", "environment": "prod"}
+    },
+    {
+      "type": "storage.buckets",
+      "name": "private-assets-demo",
+      "location": "US",
+      "iam_bindings": [{"role": "roles/storage.objectViewer", "members": ["group:platform@example.com"]}],
+      "uniform_bucket_level_access": true,
+      "encrypted": true,
+      "labels": {"owner": "platform", "environment": "prod"}
+    },
+    {
+      "type": "sqladmin.instances",
+      "name": "billing-sql",
+      "region": "us-central1",
+      "ipv4_enabled": false,
+      "authorized_networks": [],
+      "encrypted": true,
+      "backup_configuration": {"enabled": true},
+      "labels": {"owner": "data", "environment": "prod"}
+    }
+  ]
+}

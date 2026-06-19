@@ -1,0 +1,49 @@
+{
+  "provider": "gcp",
+  "project": "demo-project-prod",
+  "environment": "prod",
+  "resources": [
+    {
+      "type": "compute.firewalls",
+      "name": "allow-ssh-public",
+      "region": "global",
+      "direction": "INGRESS",
+      "ports": [22],
+      "sourceRanges": ["0.0.0.0/0"],
+      "network": "projects/demo-project-prod/global/networks/default",
+      "labels": {}
+    },
+    {
+      "type": "storage.buckets",
+      "name": "public-assets-demo",
+      "location": "US",
+      "iam_bindings": [{"role": "roles/storage.objectViewer", "members": ["allUsers"]}],
+      "uniform_bucket_level_access": false,
+      "encrypted": false,
+      "labels": {}
+    },
+    {
+      "type": "sqladmin.instances",
+      "name": "billing-sql",
+      "region": "us-central1",
+      "ipv4_enabled": true,
+      "authorized_networks": ["0.0.0.0/0"],
+      "encrypted": false,
+      "labels": {"owner": "data"}
+    },
+    {
+      "type": "iam.googleapis.com/Policy",
+      "name": "project-owner-binding",
+      "bindings": [{"role": "roles/owner", "members": ["user:demo@example.com"]}],
+      "labels": {}
+    },
+    {
+      "type": "compute.instances",
+      "name": "jump-host",
+      "region": "us-central1",
+      "access_config": [{"natIP": "203.0.113.10"}],
+      "external_ip": "203.0.113.10",
+      "labels": {"owner": "platform", "environment": "prod"}
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "provider": "aws",
+  "account": "111122223333",
+  "resources": [
+    {
+      "type": "aws_security_group",
+      "name": "web-tier-sg",
+      "region": "us-west-2",
+      "ingress": [
+        {"from_port": 3389, "to_port": 3389, "protocol": "tcp", "cidr_blocks": ["0.0.0.0/0"]}
+      ],
+      "from_port": 3389,
+      "to_port": 3389,
+      "cidr_blocks": ["0.0.0.0/0"],
+      "tags": {"owner": "platform", "environment": "prod"}
+    }
+  ]
+}

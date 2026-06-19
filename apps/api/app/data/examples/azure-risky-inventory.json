@@ -1,0 +1,50 @@
+{
+  "provider": "azure",
+  "subscription": "00000000-0000-0000-0000-000000000000",
+  "environment": "prod",
+  "resources": [
+    {
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules",
+      "name": "rdp-public",
+      "location": "eastus",
+      "direction": "Inbound",
+      "destination_port": 3389,
+      "source_address_prefix": "0.0.0.0/0",
+      "tags": {}
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "name": "publicblobdemo",
+      "location": "eastus",
+      "allow_blob_public_access": true,
+      "public_network_access": "Enabled",
+      "encrypted": false,
+      "soft_delete_enabled": false,
+      "diagnostic_settings": false,
+      "tags": {}
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "name": "owner-assignment-demo",
+      "role": "Owner",
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000000",
+      "tags": {}
+    },
+    {
+      "type": "Microsoft.KeyVault/vaults",
+      "name": "app-keyvault",
+      "location": "eastus",
+      "public_network_access": "Enabled",
+      "default_action": "Allow",
+      "tags": {"owner": "platform"}
+    },
+    {
+      "type": "Microsoft.Sql/servers/databases",
+      "name": "orders-sql",
+      "location": "eastus",
+      "public_network_access": "Enabled",
+      "encrypted": false,
+      "tags": {"owner": "data"}
+    }
+  ]
+}

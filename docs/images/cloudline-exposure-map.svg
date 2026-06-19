@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="ebg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a111c"/>
+      <stop offset="1" stop-color="#070b12"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="360" rx="18" fill="url(#ebg)"/>
+  <text x="40" y="50" fill="#e9f1f7" font-size="20" font-weight="800">Internet exposure path</text>
+  <text x="40" y="74" fill="#8499ab" font-size="13">How a public ingress rule connects the internet to sensitive data.</text>
+
+  <!-- internet -->
+  <circle cx="110" cy="200" r="46" fill="#1a0f14" stroke="#ff5d6c" stroke-width="2"/>
+  <text x="110" y="196" fill="#ff5d6c" font-size="13" font-weight="800" text-anchor="middle">0.0.0.0/0</text>
+  <text x="110" y="214" fill="#8499ab" font-size="11" text-anchor="middle">internet</text>
+
+  <!-- nodes -->
+  <g font-size="13" font-weight="700">
+    <g>
+      <rect x="250" y="120" width="170" height="60" rx="12" fill="#0e1722" stroke="#ff8f4d"/>
+      <text x="335" y="146" fill="#e9f1f7" text-anchor="middle">Security group</text>
+      <text x="335" y="165" fill="#ff8f4d" text-anchor="middle" font-size="11" font-weight="400">ingress :22 open</text>
+    </g>
+    <g>
+      <rect x="250" y="220" width="170" height="60" rx="12" fill="#0e1722" stroke="#ff8f4d"/>
+      <text x="335" y="246" fill="#e9f1f7" text-anchor="middle">Public load balancer</text>
+      <text x="335" y="265" fill="#ff8f4d" text-anchor="middle" font-size="11" font-weight="400">internet-facing</text>
+    </g>
+    <g>
+      <rect x="480" y="170" width="170" height="60" rx="12" fill="#0e1722" stroke="#ffd166"/>
+      <text x="565" y="196" fill="#e9f1f7" text-anchor="middle">EC2 instance</text>
+      <text x="565" y="215" fill="#ffd166" text-anchor="middle" font-size="11" font-weight="400">public IP · IMDSv1</text>
+    </g>
+    <g>
+      <rect x="710" y="170" width="200" height="60" rx="12" fill="#1a0f14" stroke="#ff5d6c"/>
+      <text x="810" y="196" fill="#e9f1f7" text-anchor="middle">Customer database</text>
+      <text x="810" y="215" fill="#ff5d6c" text-anchor="middle" font-size="11" font-weight="400">public · unencrypted</text>
+    </g>
+  </g>
+
+  <g stroke="#ff8f4d" stroke-width="2" fill="none" stroke-dasharray="4 4">
+    <path d="M156 188 L250 150"/>
+    <path d="M156 212 L250 250"/>
+    <path d="M420 150 L480 192"/>
+    <path d="M420 250 L480 208"/>
+    <path d="M650 200 L710 200"/>
+  </g>
+  <text x="40" y="332" fill="#5d6b7a" font-size="11">Cloudline highlights each hop so you can cut the path closest to the internet first.</text>
+</svg>
